@@ -83,6 +83,7 @@ section{padding-block:80px}.tint{background:var(--tint)}
 .pj video,.mo video{width:100%;aspect-ratio:16/9;border-radius:var(--r);background:#0f1714;border:1px solid var(--line)}
 .v{position:relative}.v button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:var(--r)}
 .v button svg{width:68px;height:68px;padding:21px 19px 21px 23px;border-radius:50%;background:#fff;fill:var(--go);box-shadow:0 6px 24px #0006;transition:transform .15s}.v button:hover svg{transform:scale(1.08)}
+.pj img{width:100%;border-radius:var(--r);border:1px solid var(--line)}.src{margin-top:8px}
 .pj h3{font-size:1.42rem}.pj p{margin-top:12px}.res{border-inline-start:3px solid var(--link);padding-inline-start:14px}
 .st{font-size:.93rem;color:var(--mute)}
 .hb .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:52px;align-items:center}
