@@ -10,7 +10,7 @@ SERVICES=[
 (('Documents into data','تحويل المستندات إلى بيانات'),('Text, tables and named fields pulled from scans, invoices and PDFs into Excel or your system.','استخراج النصوص والجداول والحقول من الصور الممسوحة والفواتير وملفات PDF إلى Excel أو نظامك.')),
 (('Custom AI models','نماذج ذكاء اصطناعي مخصصة'),('Object detection, face recognition, classification and prediction, trained on your data and ready to use as an API.','كشف الأجسام والتعرف على الوجوه والتصنيف والتنبؤ، مدرّبة على بياناتك وجاهزة للاستخدام كواجهة API.')),
 (('Subtitles and video','الترجمة النصية والفيديو'),('Arabic and English subtitles, transcripts, translation and vertical clips for social media.','ترجمة نصية بالعربية والإنجليزية وتفريغ وترجمة ومقاطع عمودية لوسائل التواصل.')),
-(('Data cleaning and analysis','تنظيف البيانات وتحليلها'),('Messy spreadsheets turned into clean data, clear charts and written findings.','تحويل الجداول غير المنظمة إلى بيانات نظيفة ورسوم واضحة وملاحظات مكتوبة.')),
+(('Web scraping and Excel dashboards','جمع بيانات المواقع ولوحات Excel'),('Public data collected from websites, messy spreadsheets cleaned, and dashboards that answer your questions.','جمع البيانات العامة من المواقع، وتنظيف الجداول غير المنظمة، وبناء لوحات معلومات تجيب عن أسئلتك.')),
 ]
 PROJECTS=[
 ('04',('Telegram bot that takes restaurant orders','بوت تليجرام يستقبل طلبات المطعم'),
@@ -35,6 +35,14 @@ MORE=[
 ('05',('Automatic YouTube Shorts','نشر YouTube Shorts تلقائياً'),('An 8.6-second video was converted to vertical and published in about 15 seconds.','تحويل فيديو مدته 8.6 ثانية إلى مقاس عمودي ونشره خلال 15 ثانية تقريباً.')),
 ('09',('Fixing names typed without spaces','تصحيح الأسماء المكتوبة دون مسافات'),('97.8% correct on names it had never seen, in under a millisecond each.','دقة 97.8% على أسماء لم يرها من قبل، في أقل من جزء من الألف من الثانية للاسم.')),
 ('08',('Training an Arabic language model','تدريب نموذج لغوي عربي'),('12,194 scanned pages turned into training data, then a 67-minute run on a laptop graphics card.','تحويل 12,194 صفحة ممسوحة إلى بيانات تدريب، ثم تدريب مدته 67 دقيقة على كارت شاشة لابتوب.')),
+]
+DATA=[ # image, width, height, title, text, result, stack, file
+('dashboard',1500,1189,('A year of sales on one Excel page','مبيعات عام كامل في صفحة Excel واحدة'),
+ ('Choose a country and the key figures and monthly chart update by formula, with no macros. Every cleaning step is listed, so the numbers can be checked.','اختر الدولة فتتحدث الأرقام الرئيسية والرسم الشهري بالمعادلات دون وحدات ماكرو. وكل خطوة تنظيف مسجلة لتتمكن من مراجعة الأرقام.'),
+ ('541,909 raw rows became 519,519 clean ones.','تحوّل 541,909 صفاً خاماً إلى 519,519 صفاً نظيفاً.'),'Excel, Python, pandas','sales_dashboard.xlsx'),
+('books',1500,754,('A whole online catalogue in one spreadsheet','كتالوج إلكتروني كامل في جدول واحد'),
+ ('A scraper opens every product page and saves the title, category, price, rating, stock and link, with a summary sheet by category.','يفتح البرنامج صفحة كل منتج ويحفظ العنوان والتصنيف والسعر والتقييم والكمية والرابط، مع ورقة ملخص لكل تصنيف.'),
+ ('1,000 books in 104 seconds, with no duplicates and no empty values.','1,000 كتاب خلال 104 ثوانٍ، دون تكرار ودون قيم فارغة.'),'Python, BeautifulSoup, Excel','books.xlsx'),
 ]
 STEPS=[
 (('You describe the task','تصف المهمة'),('A few lines or a voice note is enough.','تكفي بضعة أسطر أو رسالة صوتية.')),
@@ -84,7 +92,12 @@ def page(L,contact):
 <img src="{A}hibr.webp" width="1440" height="860" loading="lazy" alt="{t('Hibr reading a Japanese receipt, with the recognised text listed beside it','Hibr يقرأ إيصالاً يابانياً ويعرض النص بجانبه')}"></div></section>
 <section><div class="w"><h2>{t('More demos','نماذج أخرى')}</h2><div class="mo">''')
     o+= [f'<article>{vid(n,g(a))}<h3>{g(a)}</h3><p>{g(b)}</p></article>' for n,a,b in MORE]
-    o.append(f'</div></div></section><section class="tint"><div class="w"><h2>{t("How a project runs","كيف يسير المشروع")}</h2><ol>')
+    o.append(f'''</div></div></section><section id="data"><div class="w"><h2>{t('Data work you can open in Excel','أعمال بيانات يمكنك فتحها في Excel')}</h2>
+<p class="lead">{t('Two samples on public data. Download the files and try them.','نموذجان على بيانات عامة. نزّل الملفين وجرّبهما.')}</p>''')
+    for n,w,h,a,b,r,s,f in DATA:
+        o.append(f'<article class="pj"><a href="{A}d/{n}.webp"><img src="{A}d/{n}.webp" width="{w}" height="{h}" loading="lazy" alt="{g(a)}"></a><div><h3>{g(a)}</h3><p>{g(b)}</p><p class="res">{g(r)}</p><p class="st"><bdi>{s}</bdi>. <a href="{A}d/{f}" download>{t("Download the Excel file","نزّل ملف Excel")}</a></p></div></article>')
+    o.append(f'''<p class="st src">{t('Sources: Online Retail, UCI Machine Learning Repository','المصادر: Online Retail من UCI Machine Learning Repository')} (<a href="https://doi.org/10.24432/C5BW33">doi</a>, CC BY 4.0){t(', cleaned and summarised. Books from books.toscrape.com, a practice site with made-up prices.','، بعد التنظيف والتلخيص. والكتب من books.toscrape.com، وهو موقع للتدريب وأسعاره غير حقيقية.')}</p>''')
+    o.append(f'</div></section><section class="tint"><div class="w"><h2>{t("How a project runs","كيف يسير المشروع")}</h2><ol>')
     o+= [f'<li><h3>{g(a)}</h3><p>{g(b)}</p></li>' for a,b in STEPS]
     cred=f'''<p><a href="https://www.credly.com/users/alaa-eldeen-essam-nasser.a97f6328/badges/credly">{t('Check my AWS certificates on Credly','تحقق من شهادات AWS على Credly')}</a></p>''' if contact else ''
     o.append(f'''</ol></div></section><section class="ab" id="about"><div class="w"><img src="{A}photo.jpg" width="400" height="400" loading="lazy" alt="{t('Alaaeldeen Essam','علاء الدين عصام')}"><div><h2>{t('Who you will work with','مع من ستعمل')}</h2>
