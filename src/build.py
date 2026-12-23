@@ -13,15 +13,15 @@ SERVICES=[
 (('Web scraping and Excel dashboards','جمع بيانات المواقع ولوحات Excel'),('Public data collected from websites, messy spreadsheets cleaned, and dashboards that answer your questions.','جمع البيانات العامة من المواقع، وتنظيف الجداول غير المنظمة، وبناء لوحات معلومات تجيب عن أسئلتك.')),
 ]
 PROJECTS=[
-('04',('Telegram bot that takes restaurant orders','بوت تليجرام يستقبل طلبات المطعم'),
- ('It answers questions about the menu, delivery and allergies, works out the total, and saves each confirmed order to Google Sheets. Customers can write in Arabic, English or both.','يجيب عن أسئلة قائمة الطعام والتوصيل والحساسية، ويحسب الإجمالي، ويحفظ كل طلب مؤكد في Google Sheets. يمكن للعميل الكتابة بالعربية أو الإنجليزية أو كلتيهما.'),
- ('Replies took 11 to 39 seconds on a free AI plan.','استغرق الرد من 11 إلى 39 ثانية على خطة ذكاء اصطناعي مجانية.'),'n8n, Gemini, RAG, Google Sheets, Telegram',None),
+('04',('Chatbot that takes restaurant orders','بوت تليجرام يستقبل طلبات المطعم'),
+ ('It answers questions about the menu, allergies and delivery, adds up the order, and saves it only after the customer says yes. It works on a website or on Telegram, in English and Arabic.','يجيب عن أسئلة قائمة الطعام والتوصيل والحساسية، ويحسب الإجمالي، ويحفظ كل طلب مؤكد في Google Sheets. يمكن للعميل الكتابة بالعربية أو الإنجليزية أو كلتيهما.'),
+ ('Replies took 1 to 10 seconds in my tests.','استغرق الرد من 11 إلى 39 ثانية على خطة ذكاء اصطناعي مجانية.'),'n8n, Gemini, RAG, Google Sheets, Telegram',None),
 ('01',('Customer support agent that knows your help centre','وكيل دعم عملاء يعرف مركز المساعدة لديك'),
- ('It walks customers through a fix, explains plans and payment, and opens a support ticket with a reference number when the problem stays.','يرشد العميل لحل المشكلة خطوة بخطوة، ويشرح الباقات والدفع، ويفتح تذكرة دعم برقم مرجعي إذا استمرت المشكلة.'),
- ('Answers from 7 help documents in about 2 to 10 seconds.','يجيب من 7 مستندات مساعدة خلال 2 إلى 10 ثوانٍ تقريباً.'),'FastAPI, React, LangChain, Gemini, Qdrant, Docker','Nile-Connect-Support-AI'),
-('11',('Legal assistant that cites the exact article','مساعد قانوني يذكر رقم المادة'),
- ('Ask in everyday Egyptian Arabic. It answers only from the official law texts you upload, shows the article and its confidence, and declines when the evidence is missing.','اسأل بالعامية المصرية. يجيب فقط من نصوص القوانين الرسمية التي ترفعها، ويعرض المادة ودرجة الثقة، ويعتذر عند غياب الدليل.'),
- ('A 112-page law was ready to search in about 25 seconds. Answers usually take 2 to 6 seconds.','أصبح قانون من 112 صفحة جاهزاً للبحث خلال 25 ثانية تقريباً، والإجابة عادةً خلال 2 إلى 6 ثوانٍ.'),'FastAPI, React, PostgreSQL, pgvector, Gemini','egyptian-legal-advisor'),
+ ('It walks customers through a fix, explains plans and prices, and opens a support request with a reference number when the problem stays.','يرشد العميل لحل المشكلة خطوة بخطوة، ويشرح الباقات والدفع، ويفتح تذكرة دعم برقم مرجعي إذا استمرت المشكلة.'),
+ ('Answers from 7 help documents. Most replies took 1 to 6 seconds in my tests.','يجيب من 7 مستندات مساعدة خلال 2 إلى 10 ثوانٍ تقريباً.'),'FastAPI, React, LangChain, Gemini, Qdrant, Docker','Nile-Connect-Support-AI'),
+('11',('Document assistant that shows its sources','مساعد قانوني يذكر رقم المادة'),
+ ('Ask in plain English. It answers only from your document, highlights the exact sentence, and says so when the document has no answer. I also built an Arabic version for legal texts.','اسأل بالعامية المصرية. يجيب فقط من نصوص القوانين الرسمية التي ترفعها، ويعرض المادة ودرجة الثقة، ويعتذر عند غياب الدليل.'),
+ ('99 articles of the GDPR searched, with answers in 2 to 6 seconds.','أصبح قانون من 112 صفحة جاهزاً للبحث خلال 25 ثانية تقريباً، والإجابة عادةً خلال 2 إلى 6 ثوانٍ.'),('Python, FastAPI, Gemini, RAG','FastAPI, React, PostgreSQL, pgvector, Gemini'),('','egyptian-legal-advisor')),
 ('10',('Arabic and English subtitles for any lecture','ترجمة نصية عربية وإنجليزية لأي محاضرة'),
  ('Upload a lecture and get synced subtitles in both languages, as files or burned into the video. It can also run fully offline, so private recordings stay private.','ارفع محاضرة واحصل على ترجمة نصية متزامنة باللغتين، كملفات أو داخل الفيديو نفسه. ويمكن تشغيله دون إنترنت لتبقى التسجيلات خاصة.'),
  ('A 2-minute lecture takes 9 to 41 seconds online, or about 2.5 minutes offline.','محاضرة مدتها دقيقتان تستغرق من 9 إلى 41 ثانية عبر الإنترنت، أو نحو دقيقتين ونصف دون إنترنت.'),'Whisper, TranslateGemma, Gemini, FastAPI, FFmpeg','egyptian-lecture-subtitler'),
@@ -78,12 +78,13 @@ def page(L,contact):
 <p>{t("I'm Alaaeldeen, a freelance AI engineer. I build chatbots, automations and custom AI models around your own data. Watch the demos below, then tell me what you need.","أنا علاء الدين، مهندس ذكاء اصطناعي مستقل. أبني روبوتات محادثة وأتمتة ونماذج مخصصة حول بياناتك أنت. شاهد النماذج أدناه ثم أخبرني بما تحتاجه.")}</p>
 <div class="act">{wab(t('Message me on WhatsApp','راسلني على واتساب')) if contact else ''}<a class="b {'q' if contact else ''}" href="#work">{t('Watch the demos','شاهد النماذج')}</a></div></div>
 <figure><div class="shot"><video id="hero" muted loop playsinline preload="metadata" poster="{A}v/hero-{L}.jpg" src="{A}v/hero-{L}.mp4" aria-label="{t('A customer orders food by chatting with the restaurant bot','عميل يطلب الطعام بمحادثة بوت المطعم')}"></video></div>
-<figcaption>{t('A real conversation with my restaurant bot. The order ends up in Google Sheets.','محادثة حقيقية مع بوت المطعم، وينتهي الطلب في Google Sheets.')}</figcaption></figure></div></div>
+<figcaption>{t('A real conversation with my restaurant bot. The order is saved only after a yes.','محادثة حقيقية مع بوت المطعم، وينتهي الطلب في Google Sheets.')}</figcaption></figure></div></div>
 <section class="tint" id="services"><div class="w"><h2>{t('What I can build for you','ما الذي يمكنني بناؤه لك')}</h2><div class="sv">''')
     o+= [f'<div><h3>{g(a)}</h3><p>{g(b)}</p></div>' for a,b in SERVICES]
     o.append(f'''</div></div></section><section id="work"><div class="w"><h2>{t('Projects you can watch working','مشاريع يمكنك مشاهدتها وهي تعمل')}</h2>
 <p class="lead">{t('These are working demos I built on my own, not client projects. The numbers are what I measured while testing them.','هذه نماذج تعمل بنيتها بنفسي وليست مشاريع لعملاء، والأرقام هي ما قسته أثناء اختبارها.')}</p>''')
     for n,a,b,r,s,repo in PROJECTS:
+        s,repo=[x[i] if isinstance(x,tuple) else x for x in (s,repo)]
         code=f' <a href="{GH}/{repo}">{t("See the code","شاهد الكود")}</a>' if repo and contact else ''
         o.append(f'<article class="pj">{vid(n,g(a))}<div><h3>{g(a)}</h3><p>{g(b)}</p><p class="res">{g(r)}</p><p class="st"><bdi>{s}</bdi>.{code}</p></div></article>')
     links=f'<div class="act"><a class="b" href="{SITE}/hibr/">{t("Visit the Hibr site","زر موقع Hibr")}</a><a class="b q" href="{GH}/hibr">{t("Source code","الكود المصدري")}</a></div>' if contact else ''
